@@ -1,0 +1,59 @@
+/* Google Font */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f4f7f6; /* A very light, neutral background */
+}
+
+/* Navbar */
+.navbar-brand {
+    letter-spacing: 0.5px;
+}
+
+/* Main Application Card Styling */
+.app-card {
+    border: none;
+    border-radius: 0.75rem; /* Softer rounded corners */
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07); /* A modern, soft shadow */
+    transition: all 0.3s ease;
+}
+
+.app-card:hover {
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.09); /* Slightly more shadow on hover */
+}
+
+.card-header {
+    border-top-left-radius: 0.75rem;
+    border-top-right-radius: 0.75rem;
+}
+
+/* Form Styling */
+.form-label {
+    color: #343a40; /* Darker label text for better contrast */
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #0d6efd; /* Bootstrap primary color */
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* Result Card Animation */
+.result-card {
+    animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Footer */
+footer {
+    background-color: #212529; /* A solid dark footer */
+}

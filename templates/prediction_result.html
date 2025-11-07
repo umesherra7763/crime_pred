@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result - CrimeWatch AI</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap 5 Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Google Font (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="bi bi-shield-lock-fill"></i>
+                CrimeWatch AI
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/"><i class="bi bi-house-fill me-1"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/visuals"><i class="bi bi-bar-chart-line-fill me-1"></i>Visuals</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+                
+                <!-- Result Card with Animation -->
+                <div class="card app-card result-card text-center">
+                    <div class="card-header bg-primary text-white py-3">
+                        <h2 class="h4 mb-0"><i class="bi bi-clipboard-data-fill me-2"></i>Prediction Result</h2>
+                    </div>
+                    <div class="card-body p-4 p-md-5">
+                        
+                        <!-- Dynamic Alert -->
+                        <div class="alert {{ result_class }} h4" role="alert">
+                            {{ result_text }}
+                        </div>
+                        
+                        <h3 class="h5 text-muted mb-4">Predicted Hotspot Probability</h3>
+                        
+                        <!-- Chart.js Gauge -->
+                        <div class="mx-auto mb-4" style="max-width: 300px;">
+                            <canvas id="probabilityGauge"></canvas>
+                        </div>
+
+                        <p class="display-4 fw-bold mb-0 {{ 'text-danger' if result_class == 'alert-danger' else 'text-success' }}">
+                            {{ probability }}%
+                                    const prob = Number({{ probability }}) || 0;
+                        
+                        <hr class="my-4">
+                        
+                        <!-- Back Button -->
+                        <a href="/" class="btn btn-secondary btn-lg">
+                            <i class="bi bi-arrow-left-circle me-2"></i>Run New Prediction
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center p-4 mt-auto">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 CrimeWatch AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Chart.js Script for Gauge
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const prob = Number({{ probability|tojson|safe }}) || 0;
+            const remaining = 100 - prob;
+            const probColor = prob >= 50 ? 'rgba(220, 53, 69, 0.9)' : 'rgba(25, 135, 84, 0.9)'; // Red or Green
+            const probBorderColor = prob >= 50 ? 'rgba(220, 53, 69, 1)' : 'rgba(25, 135, 84, 1)';
+
+            const ctx = document.getElementById('probabilityGauge').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Risk Probability', ''],
+                    datasets: [{
+                        data: [prob, remaining],
+                        backgroundColor: [probColor, 'rgba(233, 236, 239, 0.8)'], // Active color and grey
+                        borderColor: [probBorderColor, 'rgba(206, 212, 218, 1)'],
+                        borderWidth: 1,
+                        circumference: 180, // Half circle
+                        rotation: 270,      // Start at the bottom
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { enabled: false }
+                    },
+                    cutout: '70%' // Makes it a gauge
+                }
+            });
+        });
+    </script> -->
+</body>
+</html>
